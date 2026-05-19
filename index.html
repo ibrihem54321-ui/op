@@ -1,0 +1,586 @@
+
+<style>
+:root {
+  --bg: #f4f6ff;
+  --surface: #ffffff;
+  --surface-strong: #eef0fc;
+  --text-primary: #22223b;
+  --text-secondary: #5e668a;
+  --border: rgba(98, 111, 157, 0.18);
+  --border-strong: rgba(98, 111, 157, 0.28);
+  --accent: #7367f0;
+  --accent-soft: #eef0ff;
+  --success: #1f7a6f;
+  --warning: #f3c677;
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: radial-gradient(circle at top right, rgba(115, 103, 240, 0.15), transparent 32%),
+              radial-gradient(circle at bottom left, rgba(115, 103, 240, 0.07), transparent 28%),
+              var(--bg);
+  direction: rtl;
+}
+.container {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1rem;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 18px 50px rgba(19, 41, 75, 0.05);
+}
+.header h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+.header p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+.ch-btn {
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-secondary);
+  box-shadow: 0 10px 30px rgba(84, 105, 145, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+.ch-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(115, 103, 240, 0.18);
+}
+.ch-btn.active {
+  background: var(--accent-soft);
+  border-color: rgba(115, 103, 240, 0.35);
+  color: var(--accent);
+}
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.progress-bar {
+  flex: 1 1 240px;
+  min-width: 220px;
+  height: 10px;
+  background: var(--surface-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #7f77dd, #4d3bb5);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.q-card {
+  background: rgba(255,255,255,0.95);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 18px 50px rgba(25, 40, 77, 0.06);
+}
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.q-num {
+  background: rgba(115, 103, 240, 0.12);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.q-text {
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.75;
+  flex: 1;
+}
+.toggle-btn {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(115, 103, 240, 0.16);
+  background: var(--surface-strong);
+  font-size: 0.95rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+.toggle-btn:hover {
+  background: var(--accent-soft);
+}
+.answer-box {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(98, 111, 157, 0.12);
+  padding-top: 1.1rem;
+  display: none;
+}
+.answer-box.open {
+  display: block;
+}
+.answer-label {
+  font-size: 0.92rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.answer-text {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+.answer-text p,
+.answer-text ul {
+  margin: 0.5rem 0 0;
+}
+.answer-text ul {
+  padding-right: 1.1rem;
+  margin-top: 0.6rem;
+}
+.answer-text li {
+  margin-bottom: 0.55rem;
+}
+.note-box {
+  background: #f1f7ff;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: #1d4f8f;
+  line-height: 1.7;
+  border: 1px solid rgba(29, 79, 143, 0.12);
+}
+.chapter-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(98, 111, 157, 0.12);
+}
+.chevron {
+  transition: transform 0.25s ease;
+  display: inline-block;
+}
+.chevron.open {
+  transform: rotate(180deg);
+}
+.empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding: 2rem 1rem;
+}
+@media (max-width: 720px) {
+  .container {
+    padding: 1.4rem 0 2rem;
+  }
+  .q-header {
+    flex-direction: column;
+  }
+  .toggle-btn {
+    font-size: 0.92rem;
+  }
+  .header,
+  .q-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #111827;
+    --surface-strong: #17213b;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --accent: #93c5fd;
+    --accent-soft: rgba(147, 197, 253, 0.12);
+    --success: #4ade80;
+    --warning: #fbbf24;
+  }
+  body {
+    background: radial-gradient(circle at top right, rgba(147, 197, 253, 0.08), transparent 32%),
+                radial-gradient(circle at bottom left, rgba(147, 197, 253, 0.05), transparent 28%),
+                var(--bg);
+  }
+
+  .header,
+  .q-card,
+  .toggle-btn,
+  .note-box {
+    background: var(--surface);
+  }
+  .ch-btn {
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+  }
+  .ch-btn:hover {
+    border-color: rgba(147, 197, 253, 0.24);
+  }
+  .ch-btn.active {
+    background: rgba(147, 197, 253, 0.15);
+    border-color: rgba(147, 197, 253, 0.3);
+    color: var(--accent);
+  }
+  .progress-bar {
+    background: rgba(148, 163, 184, 0.12);
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, #7f77dd, #8b5cf6);
+  }
+  .answer-label,
+  .toggle-btn {
+    color: var(--accent);
+  }
+  .note-box {
+    border-color: rgba(147, 197, 253, 0.18);
+  }
+}
+</style>
+
+<div class="container">
+<h2 class="sr-only">أسئلة مقالية تفاعلية من الفصول الدراسية</h2>
+<div class="header">
+  <h2>الأسئلة المقالية — مراجعة الامتحان</h2>
+  <p>اضغط على أي سؤال لإظهار الإجابة</p>
+</div>
+
+<div class="chapters" id="chapterBtns"></div>
+<div class="progress">
+  <span id="progressText">0 / 0 تمت مراجعتهم</span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<div id="questionsContainer"></div>
+</div>
+
+<script>
+const data = {
+  "الفصل الثاني": [
+    {
+      q: "صنّف الأهداف التالية إلى (غايات — أهداف عامة — أهداف سلوكية): «تخريج جيل من المعلمين المبدعين» — «أن يُقدِّم الطالب واجهة باستخدام Figma» — «اكتساب الطالب مهارات البحث العلمي الرقمي»",
+      a: `<ul>
+<li><strong>«تخريج جيل من المعلمين المبدعين تكنولوجياً»</strong> → <strong>غاية تربوية</strong>: عبارة واسعة تعكس فلسفة الدولة وتحتاج سنوات.</li>
+<li><strong>«أن يُقدِّم الطالب واجهة تعليمية باستخدام Figma»</strong> → <strong>هدف سلوكي</strong>: دقيق قابل للملاحظة والقياس، يتحقق بنهاية الوحدة.</li>
+<li><strong>«اكتساب الطالب مهارات البحث العلمي الرقمي»</strong> → <strong>هدف عام</strong>: متوسط المدى، مشتق من الغايات، يتحقق بنهاية فصل.</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "حلّل الهدف التالي وفق قاعدة ABCD: «أن يرسم الطالب مخططاً هيكلياً لنظام التعلم الإلكتروني في جامعة جنوب الوادي باستخدام برنامج Word»",
+      a: `<ul>
+<li><strong>A (الجمهور):</strong> الطالب</li>
+<li><strong>B (السلوك):</strong> يرسم مخططاً هيكلياً لنظام التعلم الإلكتروني</li>
+<li><strong>C (الشرط):</strong> باستخدام برنامج Word</li>
+<li><strong>D (المعيار):</strong> بدقة تامة (جودة الأداء المطلوبة)</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "صحّح الهدف المركب التالي بتقسيمه إلى هدفين منفصلين: «أن يعرّف الطالب الذكاء الاصطناعي ويبرمج بوت محادثة بسيط»",
+      a: `<ul>
+<li><strong>هدف معرفي (مُصحَّح):</strong> أن يُعرِّف الطالب الذكاء الاصطناعي بذكر خصائصه الرئيسية الثلاث على الأقل.</li>
+<li><strong>هدف مهاري (مُصحَّح):</strong> أن يبرمج الطالب بوت محادثة بسيط باستخدام Python يستجيب لخمسة أوامر على الأقل.</li>
+</ul>`,
+      tip: "الخطأ في الهدف الأصلي: دمج ناتجين مختلفين (معرفي + مهاري) في هدف واحد مما يُصعّب القياس."
+    },
+    {
+      q: "صُغ هدفاً بمستوى «التقويم» في بلوم لمقرر صيانة الشبكات مع تطبيق معايير SMART، ووضّح كيف ينطبق كل عنصر من SMART على الهدف.",
+      a: `<p>الهدف: <strong>«أن يحكم الطالب على جودة تصميم شبكة محلية (LAN) معروضة عليه من خلال تقرير نقدي يتضمن خمسة معايير تقنية على الأقل، خلال 20 دقيقة، وذلك باستخدام نموذج التقييم المرفق.»</strong></p>
+<ul style="margin-top:8px">
+<li><strong>S — محدد:</strong> الحكم على تصميم شبكة LAN بمعايير تقنية</li>
+<li><strong>M — قابل للقياس:</strong> تقرير نقدي يتضمن 5 معايير على الأقل</li>
+<li><strong>A — قابل للتحقيق:</strong> مناسب لطلاب يدرسون أساسيات الشبكات</li>
+<li><strong>R — ذو صلة:</strong> يرتبط مباشرة بمهنة صيانة الشبكات</li>
+<li><strong>T — محدد زمنياً:</strong> خلال 20 دقيقة</li>
+</ul>`,
+      tip: "أفعال مستوى التقويم في بلوم: يحكم على — يُقيِّم — يُنقد — يُفاضل — يُقرر."
+    },
+    {
+      q: "اكتب أمراً احترافياً (Prompt) لتصميم أهداف «الأمن السيبراني» للمرحلة الثانوية يراعي مستويات بلوم الثلاثة.",
+      a: `<p>«بصفتك خبير تصميم تعليمي متخصص في تكنولوجيا التعليم، ستمدني بمصفوفة أهداف تعليمية لوحدة الأمن السيبراني لطلاب المرحلة الثانوية. يجب الالتزام بـ:</p>
+<ul>
+<li>قاعدة ABCD في بناء كل هدف</li>
+<li>معايير SMART للتحقق من جودته</li>
+<li>مستويات بلوم الثلاثة (معرفي — مهاري — وجداني)، بهدفين على الأقل من كل مجال</li>
+</ul>
+<p>اعرض النتائج في جدول بالأعمدة: (الهدف | مستوى بلوم | المجال | تحليل ABCD | ملاحظة SMART)»</p>`,
+      tip: ""
+    }
+  ],
+  "الفصل الثالث": [
+    {
+      q: "كيف تسهم الخرائط المفاهيمية في تجويد تنظيم المحتوى الدراسي؟",
+      a: `<p>الخريطة المفاهيمية رسم تخطيطي يمثل العلاقات بين المفاهيم ويربطها عبر كلمات ربط لتكوين جمل ذات معنى. وظائفها في تنظيم المحتوى:</p>
+<ul>
+<li><strong>التكامل الأفقي:</strong> ربط المفاهيم بالبناء المعرفي السابق للطالب.</li>
+<li><strong>التتابع الرأسي:</strong> التدرج من المفاهيم الكبرى إلى الأكثر تفصيلاً.</li>
+<li>تحويل الفصول الطويلة إلى «صورة واحدة» تُبرز الجوهر.</li>
+</ul>`,
+      tip: "في سوق العمل تُسمى هذه المهارة «هيكلة المعلومات — Information Architecture» وهي مهارة أساسية في تصميم المواقع التعليمية."
+    },
+    {
+      q: "اقترح خبرة تعليمية مناسبة لتحقيق الهدف: «أن يُرمِّز الطالب واجهة تسجيل دخول باستخدام Python» موضحاً موقعها في مخروط إدجار ديل.",
+      a: `<ul>
+<li><strong>خبرة مباشرة هادفة (الخطوة الأساسية):</strong> يُكلَّف الطالب ببناء واجهة تسجيل دخول حقيقية باستخدام Flask أو Tkinter ويختبرها في المتصفح الفعلي — وهي الطابق الأول (الأكثر أثراً) في مخروط ديل.</li>
+<li><strong>خبرة محاكاة (خطوة تمهيدية):</strong> يستخدم الطالب بيئة جاهزة (كـ Replit) يكتب فيها الكود ويرى النتيجة فوراً دون خشية من الأخطاء.</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "كيف تستخدم معيار الأهمية (Significance) لتجنب حشو الدورة التدريبية؟ اشرح عبر ثلاث خطوات عملية.",
+      a: `<ul>
+<li><strong>1. تحديد المفاهيم الكبرى (Core Concepts):</strong> اسأل: «ما المفهوم الجوهري الذي لو بنى عليه المتعلم كل شيء؟» أي فهم المشكلة قبل الانتقال لحلها.</li>
+<li><strong>2. تطبيق مرشح Content Curation:</strong> احذف أي معلومة لا تبني مهارة سلوكية محددة وقابلة للتقييم.</li>
+<li><strong>3. الموازنة بين الكم والكيف:</strong> كل وحدة يجب أن تبني هدفاً سلوكياً واحداً قابلاً للقياس — تقليل الكم وزيادة جودة الأثر.</li>
+</ul>`,
+      tip: ""
+    }
+  ],
+  "الفصل الرابع": [
+    {
+      q: "انقد الموقف التالي: معلم استخدم نظارات VR لعرض صور صامتة لعلماء في تاريخ اختراع الحاسب. أي معايير اختيار الوسيلة تم انتهاكها؟",
+      a: `<ul>
+<li><strong>المعيار الأول المُنتهَك — التكلفة والعائد:</strong> استخدام وسيلة مرتفعة التكلفة (نظارات VR) لمحتوى لا يستدعيها (صور صامتة يمكن عرضها بأي وسيلة بسيطة).</li>
+<li><strong>المعيار الثاني — الملاءمة:</strong> نظارات VR مصممة للمحاكاة والإسقاط في البيئة، لا لعرض صور تاريخية.</li>
+<li><strong>المعيار الثالث — المشاركة النشطة:</strong> مشاهدة صور صامتة هي مشاهدة سلبية لا تفاعلية.</li>
+</ul>`,
+      tip: "وقع المعلم في فخ «البهرجة التقنية» المنهي عنها، حيث أبهر بالأداة وأشتت المتعلم عن جوهر المعلومة. القاعدة: «أبسط وسيلة تحقق الهدف هي أفضل وسيلة»."
+    },
+    {
+      q: "صمّم درساً كاملاً بأسلوب الفصل المعكوس لمنهج «صيانة الحاسب»، موضحاً ما يحدث قبل الحضور وداخل المعمل.",
+      a: `<ul>
+<li><strong>قبل الحضور (في المنزل):</strong> يُرسل للطلاب فيديو قصير (8-10 دقائق) يشرح: مكونات الحاسب الداخلية، أسباب الأعطال الشائعة، وخطوات التشخيص المنهجي — مع قراءة إضافية اختيارية عبر المنصة.</li>
+<li><strong>داخل المعمل:</strong> يُخصص وقت القاعة بالكامل للتطبيق؛ كل طالب أو مجموعة تُعطى جهازاً بعطل محدد مسبقاً ويُطلب تشخيصه وإصلاحه فعلياً، بينما يدور المعلم بين المجموعات يوجّه ويصحح الأخطاء مباشرة.</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "صمّم نظام تلعيب (Gamification) لمشروع «تطوير الهوية البصرية للقسم» مع تحديد نظام النقاط والأوسمة الثلاثة.",
+      a: `<p><strong>نظام النقاط:</strong> نقاط عن كل مهمة منجزة (مشاركة في العصف الذهني، تقديم تصميم أولي، الفوز بتصويت الزملاء) — مجموع النقاط في لوحة صدارة ظاهرة للجميع.</p>
+<p><strong>الأوسمة الثلاثة:</strong></p>
+<ul>
+<li>🏅 <strong>«المبتكر البصري»</strong> — أكثر تصميم مميز وخارج المألوف.</li>
+<li>🏅 <strong>«قائد الفريق»</strong> — الأكثر تنسيقاً وإسهاماً في تنظيم عمل المجموعة.</li>
+<li>🏅 <strong>«المحترف الناقد»</strong> — أفضل تغذية راجعة بنّاءة ودقيقة وفق معايير تصميم حقيقية.</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "لماذا يُفضل سوق العمل التعلم المدمج على التعلم الإلكتروني الكامل؟",
+      a: `<p>التعلم الإلكتروني الكامل يُعطي المرونة لكنه يفتقر للتوجيه البشري المباشر، مما يجعله عرضة للانقطاع وضعيف الكفاءة في تنمية المهارات التطبيقية.</p>
+<p>التعلم المدمج يجمع بين ميزتين لا غنى عنهما:</p>
+<ul>
+<li><strong>المرونة:</strong> المتعلم يستهلك المحتوى النظري إلكترونياً في الوقت المناسب له.</li>
+<li><strong>التوجيه المباشر:</strong> المدرب يوجّه المهارات ويصحح الأخطاء ويحاكي بيئة العمل الفعلية.</li>
+</ul>`,
+      tip: "الموظف يتعلم المعلومة إلكترونياً، لكنه يُتقن المهارة فقط حين يمارسها أمام موجّه بشري."
+    }
+  ],
+  "الفصل الخامس": [
+    {
+      q: "في ضوء عبارة «التقويم عملية شاملة تتضمن القياس والتقييم»، حدد أي العمليات الثلاث تمثل المواقف التالية وعلل إجابتك.",
+      a: `<ul>
+<li><strong>الموقف 1 (حصول طالب على درجة 20/100):</strong> → <strong>القياس (Measurement)</strong> — إعطاء قيمة رقمية للأداء يجيب على «كم؟».</li>
+<li><strong>الموقف 2 (الحكم بأن مستواه «ضعيف جداً»):</strong> → <strong>التقييم (Assessment)</strong> — تحويل الرقم إلى وصف وحكم يجيب على «ما مستوى الطالب؟».</li>
+<li><strong>الموقف 3 (تصميم برنامج علاجي للطالب):</strong> → <strong>التقويم (Evaluation)</strong> — المصطلح الأعم الذي يشمل القياس والتقييم والعلاج والإصلاح، يجيب على «كيف تُطوِّر؟».</li>
+</ul>`,
+      tip: ""
+    },
+    {
+      q: "أنت نائب مدير وحدة القياس الإلكتروني، ووجدت أن اختبار «هندسة المناهج» يحتوي على أسئلة من الفصل الأول فقط رغم أن المنهج 5 فصول. أي معيار جودة تم اختراقه؟ وكيف تعالجه؟",
+      a: `<p><strong>المعيار المُخترَق: الشمول (Comprehensiveness)</strong><br>يعني أن تغطي أسئلة الاختبار كافة جوانب المحتوى وكافة مستويات الأهداف — لا يجوز التركيز على فصل واحد فقط.</p>
+<p><strong>طريقة العلاج: بناء جدول المواصفات (Table of Specifications)</strong></p>
+<p>يربط بين موضوعات المحتوى ومستويات الأهداف ويوزع الأسئلة وفق المعادلة:</p>
+<p><em>عدد أسئلة الموضوع = الوزن النسبي للموضوع × الوزن النسبي للمستوى × العدد الكلي للأسئلة</em></p>
+<p>التطبيق العملي: إعادة بناء الاختبار بأسئلة موزعة على الفصول الخمسة بنسب تتناسب مع أهمية كل فصل، مع مراعاة جميع مستويات بلوم.</p>`,
+      tip: ""
+    },
+    {
+      q: "لماذا يُفضَّل في تطبيقات التعلم الإلكتروني استخدام التقويم البنائي المستمر بدلاً من الاعتماد فقط على الاختبار النهائي؟ اشرح من وجهة نظر تجربة المستخدم (UX).",
+      a: `<ul>
+<li><strong>1. التغذية الراجعة الفورية:</strong> الاختبار الإلكتروني يجب أن يُصحِّح للطالب خطأه في اللحظة نفسها لا في نهاية التطبيق.</li>
+<li><strong>2. تحويل الاختبار من «حكم» إلى «تعلّم»:</strong> المصمم يضيف تغذية راجعة تفسيرية مثل: «إجابتك خاطئة، تذكّر أن معيار الثبات يقصد به...» مما يُحسّن التجربة.</li>
+<li><strong>3. مرافقة المتعلم في كل خطوة:</strong> التقويم البنائي يرافق المتعلم أثناء التدريس ويمنع تراكم الأخطاء.</li>
+</ul>`,
+      tip: "من منظور UX: التغذية الراجعة الفورية تُبقي المستخدم متفاعلاً ومشجَّعاً ولا تُحبطه بفشل مفاجئ في النهاية."
+    },
+    {
+      q: "صمّم سؤال اختيار من متعدد لموضوع معايير SMART مع 3 مشتتات ذكية تبدو منطقية للطالب، واشرح لماذا كل مُشتِّت جذاب.",
+      a: `<p><strong>السؤال:</strong> أيُّ الخصائص التالية يعني أن يكون الهدف مرتبطاً بمؤشرات رقمية أو كمية يمكن ملاحظتها وقياسها؟</p>
+<ul>
+<li><strong>أ) القابلية للتحقيق (Achievable)</strong> ← مُشتِّت ذكي: يبدو وكأنه يتعلق بإمكانية تحقق الهدف</li>
+<li><strong>ب) القابلية للتحديد الزمني (Time-bound)</strong> ← مُشتِّت ذكي: يُوحي بالدقة والتحديد</li>
+<li><strong>ج) القابلية للقياس (Measurable)</strong> ← ✅ الإجابة الصحيحة</li>
+<li><strong>د) الواقعية (Realistic)</strong> ← مُشتِّت ذكي: يوحي بأن المقصود هو الإمكانية العملية</li>
+</ul>`,
+      tip: "المشتتات الجيدة يجب أن تكون جذابة ومقبولة منطقياً للطالب غير المُدرك للفرق — لا أن تكون بعيدة أو سهلة التخمين."
+    }
+  ]
+};
+
+const chapterColors = {
+  "الفصل الثاني": "#EEEDFE",
+  "الفصل الثالث": "#E1F5EE",
+  "الفصل الرابع": "#FAECE7",
+  "الفصل الخامس": "#E6F1FB"
+};
+
+let currentChapter = Object.keys(data)[0];
+let reviewed = {};
+Object.keys(data).forEach(ch => reviewed[ch] = new Set());
+
+function renderChapterBtns() {
+  const container = document.getElementById('chapterBtns');
+  container.innerHTML = '';
+  Object.keys(data).forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'ch-btn' + (ch === currentChapter ? ' active' : '');
+    btn.textContent = ch;
+    btn.onclick = () => { currentChapter = ch; render(); };
+    container.appendChild(btn);
+  });
+}
+
+function updateProgress() {
+  const total = data[currentChapter].length;
+  const done = reviewed[currentChapter].size;
+  document.getElementById('progressText').textContent = `${done} / ${total} تمت مراجعتهم`;
+  document.getElementById('progressFill').style.width = total ? (done/total*100)+'%' : '0%';
+}
+
+function render() {
+  renderChapterBtns();
+  updateProgress();
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+
+  const qs = data[currentChapter];
+  if (!qs) { container.innerHTML = '<div class="empty">لا توجد أسئلة مقالية في هذا الفصل.</div>'; return; }
+
+  const title = document.createElement('div');
+  title.className = 'chapter-title';
+  title.textContent = `أسئلة ${currentChapter} المقالية (${qs.length} أسئلة)`;
+  container.appendChild(title);
+
+  qs.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    const header = document.createElement('div');
+    header.className = 'q-header';
+
+    const num = document.createElement('div');
+    num.className = 'q-num';
+    num.textContent = `س${i+1}`;
+
+    const qtext = document.createElement('div');
+    qtext.className = 'q-text';
+    qtext.textContent = item.q;
+
+    header.appendChild(num);
+    header.appendChild(qtext);
+    card.appendChild(header);
+
+    const btn = document.createElement('button');
+    btn.className = 'toggle-btn';
+    btn.innerHTML = `<span>اضغط لإظهار الإجابة</span><i class="ti ti-chevron-down chevron" aria-hidden="true"></i>`;
+
+    const ansBox = document.createElement('div');
+    ansBox.className = 'answer-box';
+
+    const lbl = document.createElement('div');
+    lbl.className = 'answer-label';
+    lbl.innerHTML = '<i class="ti ti-check" aria-hidden="true" style="margin-left:4px"></i>الإجابة النموذجية';
+
+    const atxt = document.createElement('div');
+    atxt.className = 'answer-text';
+    atxt.innerHTML = item.a;
+
+    ansBox.appendChild(lbl);
+    ansBox.appendChild(atxt);
+
+    if (item.tip) {
+      const note = document.createElement('div');
+      note.className = 'note-box';
+      note.innerHTML = '<strong>ملاحظة:</strong> ' + item.tip;
+      ansBox.appendChild(note);
+    }
+
+    btn.onclick = () => {
+      const isOpen = ansBox.classList.contains('open');
+      ansBox.classList.toggle('open');
+      btn.querySelector('span').textContent = isOpen ? 'اضغط لإظهار الإجابة' : 'إخفاء الإجابة';
+      btn.querySelector('.chevron').classList.toggle('open', !isOpen);
+      if (!isOpen) {
+        reviewed[currentChapter].add(i);
+        updateProgress();
+      }
+    };
+
+    card.appendChild(btn);
+    card.appendChild(ansBox);
+    container.appendChild(card);
+  });
+}
+
+render();
+</script>
